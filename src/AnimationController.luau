@@ -76,4 +76,32 @@ function AnimationController:Destroy()
     self.CurrentTrack = nil
 end
 
+function AnimationController:OnMarker(name, markerName, callback)
+    local track = self.Tracks[name]
+
+    assert(track, "Animation not found: " .. name)
+    assert(type(callback) == "function", "Invalid callback")
+
+    return track:GetMarkerReachedSignal(markerName):Connect(callback)
+end
+
+function AnimationController:SetLooped(name, enabled)
+    local track = self.Tracks[name]
+
+    assert(track, "Animation not found: " .. name)
+
+    track.Looped = enabled
+end
+
+function AnimationController:IsPlaying(name)
+    local track = self.Tracks[name]
+
+    return track ~= nil and track.IsPlaying
+end
+
+function AnimationController:GetTrack(name)
+    return self.Tracks[name]
+end
+
+
 return AnimationController
